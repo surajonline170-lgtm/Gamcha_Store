@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTLOOK Gamcha Store</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  background:#000;
+  padding:15px;
+  text-align:center;
+  border-bottom:2px solid #f39c12;
+}
+
+.logo{
+  font-size:32px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.logo span{color:#f39c12}
+
+#time{
+  margin-top:5px;
+  font-size:14px;
+  color:#ccc;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  background:#1c1c1c;
+  padding:10px;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+}
+nav a:hover{color:#f39c12}
+
+/* SECTIONS */
+section{padding:25px}
+
+.hero{
+  text-align:center;
+  background:#1c1c1c;
+}
+
+.btn{
+  background:#f39c12;
+  color:#000;
+  padding:10px 18px;
+  border-radius:6px;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+  margin-top:10px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#1c1c1c;
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.card img{
+  width:100%;
+  border-radius:8px;
+}
+
+/* ORDER */
+.order{
+  background:#1c1c1c;
+  border-radius:12px;
+}
+
+input,textarea,select{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:6px;
+  border:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:15px;
+  background:#000;
+  font-size:14px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXTLOOK <span>Gamcha Store</span></div>
+  <div id="time"></div>
+</header>
+
+<nav>
+  <a href="#products">Products</a>
+  <a href="#order">Order</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <h2>Premium Desi Gamcha Collection</h2>
+  <p>Trusted Store • Easy Order • WhatsApp Support</p>
+  <a href="#products" class="btn">Shop Now</a>
+</section>
+
+<section id="products">
+<h2>Our Products</h2>
+<div class="products">
+
+<div class="card">
+<img src="images/white.jpg">
+<h3>White Gamcha</h3>
+<p>₹399</p>
+</div>
+
+<div class="card">
+<img src="images/orange.jpg">
+<h3>Orange Gamcha</h3>
+<p>₹269</p>
+</div>
+
+<div class="card">
+<img src="images/line.jpg">
+<h3>Stylish Gamcha</h3>
+<p>₹210</p>
+</div>
+
+</div>
+</section>
+
+<section id="order" class="order">
+<h2>📝 Place Your Order</h2>
+
+<form onsubmit="sendOrder();return false;">
+<input id="name" placeholder="Full Name" required>
+<input id="email" type="email" placeholder="Email" required>
+<input id="phone" placeholder="Phone Number" required>
+<textarea id="address" placeholder="Full Address" required></textarea>
+<input id="pincode" placeholder="Pincode" required>
+
+<select id="product" required>
+<option value="">Select Product</option>
+<option>White Gamcha – ₹399</option>
+<option>Orange Gamcha – ₹269</option>
+<option>Stylish Gamcha – ₹210</option>
+</select>
+
+<select id="payment" required>
+<option value="">Payment Mode</option>
+<option>UPI</option>
+<option>COD</option>
+</select>
+
+<button class="btn" type="submit">Send Order on WhatsApp</button>
+</form>
+</section>
+
+<section id="contact">
+<h2>📞 Contact</h2>
+<p>Owner: <b>Suraj Kumar</b></p>
+<p>WhatsApp: <b>8097161620</b></p>
+</section>
+
+<footer>© 2026 NEXTLOOK Gamcha Store</footer>
+
+<a class="whatsapp" href="https://wa.me/918097161620" target="_blank">WhatsApp</a>
+
+<script>
+function updateTime(){
+  const now = new Date();
+  document.getElementById("time").innerHTML =
+    now.toDateString() + " | " + now.toLocaleTimeString();
+}
+setInterval(updateTime,1000);
+updateTime();
+
+function sendOrder(){
+let msg =
+"🧵 NEW ORDER – NEXTLOOK GAMCHA STORE\n\n"+
+"Name: "+name.value+"\n"+
+"Email: "+email.value+"\n"+
+"Phone: "+phone.value+"\n"+
+"Address: "+address.value+"\n"+
+"Pincode: "+pincode.value+"\n\n"+
+"Product: "+product.value+"\n"+
+"Payment: "+payment.value;
+
+window.open("https://wa.me/918097161620?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
